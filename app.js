@@ -595,8 +595,8 @@
             : pct >= 70
               ? "大学単位・優秀合格水準"
               : pct >= 50
-                ? "基礎定着中・定理の条件を再確認！"
-                : "まずは動く実験室で直感を掴みながら復習しよう";
+                ? "基礎定着中。定理の条件を再確認"
+                : "実験室で直感を掴みながら復習";
 
         stage.innerHTML = `
           <div style="text-align:center; padding: 16px 0;">
@@ -606,7 +606,7 @@
             </h3>
             <p style="color:var(--text-secondary); margin-bottom:20px;">到達判定：<strong>${rank}</strong></p>
             <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
-              <button type="button" class="btn btn-primary btn-sm" id="quiz-retry-btn">もう一度挑戦する</button>
+              <button type="button" class="btn btn-primary btn-sm" id="quiz-retry-btn">再挑戦</button>
               ${
                 wrongIds.length > 0
                   ? `<button type="button" class="btn btn-secondary btn-sm" id="quiz-review-wrong-btn">間違えた ${wrongIds.length} 問だけ復習</button>`
@@ -674,7 +674,7 @@
 
           if (expEl) {
             expEl.hidden = false;
-            expEl.innerHTML = `<strong>${isOk ? "✓ 正解！" : "✕ 不正解 — "}</strong> ${q.explanation}`;
+            expEl.innerHTML = `<strong>${isOk ? "✓ 正解" : "✕ 不正解 — "}</strong> ${q.explanation}`;
             renderMath(expEl);
           }
           if (nextBtn) nextBtn.hidden = false;

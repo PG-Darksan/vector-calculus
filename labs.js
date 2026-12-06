@@ -941,17 +941,17 @@
           if (field.conservative) {
             const exact = field.phi(B[0], B[1]) - field.phi(A[0], A[1]);
             banner.classList.remove("is-warn");
-            banner.innerHTML = `<strong>保存場（経路独立）を確認！</strong> 経路をどれほど曲げても $W_1 = W_2 = \\phi(B)-\\phi(A) \\approx ${exact.toFixed(4)}$ で完全一致します。`;
+            banner.innerHTML = `<strong>保存場（経路独立）</strong> 経路を曲げても $W_1 = W_2 = \\phi(B)-\\phi(A) \\approx ${exact.toFixed(4)}$ で一致`;
           } else if (field.hasSingularity) {
             const loopVal = Math.abs(r1.work - r2.work);
             banner.classList.toggle("is-warn", loopVal > 0.5);
             banner.innerHTML =
               loopVal > 0.5
-                ? `<strong>単連結性の破れ（穴あき渦場の逆説）！</strong> $C_1$ と $C_2$ が原点 $(0,0)$ を挟み込んだため、$\\operatorname{rot}\\mathbf{F}=0$ なのに差が $2\\pi \\approx 6.2832$ だけ跳びました！`
-                : `<strong>同じ側を通過中：</strong> $C_1, C_2$ が原点を挟まないため現在は値が一致しています。片方の経路を原点の上下を跨ぐようドラッグしてみてください！`;
+                ? `<strong>単連結性の破れ（穴あき渦場）</strong> $C_1$ と $C_2$ が原点 $(0,0)$ を挟むため、$\\operatorname{rot}\\mathbf{F}=0$ でも差が $2\\pi \\approx 6.2832$ 生じる`
+                : `<strong>同じ側を通過中：</strong> $C_1, C_2$ が原点を挟まないため値は一致。片方の経路を原点の上下にまたがるようドラッグすると変わる`;
           } else {
             banner.classList.add("is-warn");
-            banner.innerHTML = `<strong>非保存場（rot F ≠ 0）：</strong> 経路の形を変えると仕事 $W_1, W_2$ が変化し、差 $W_1 - W_2$ は2経路が囲む面積上の回転積分に一致します。`;
+            banner.innerHTML = `<strong>非保存場（rot F ≠ 0）：</strong> 経路の形で仕事 $W_1, W_2$ が変わり、差 $W_1 - W_2$ は2経路が囲む面積上の回転積分に一致`;
           }
           if (window.VC_RENDER_MATH) window.VC_RENDER_MATH(banner);
         }
@@ -1005,10 +1005,10 @@
         if (banner) {
           if (res.singularityBroken) {
             banner.classList.add("is-warn");
-            banner.innerHTML = `<strong>特異点が領域 D 内部に存在！</strong> 境界循環は $2\\pi \\approx 6.2832$ なのに、$r>0$ での回転積分は $0$ となり通常のグリーンの定理が破綻します。領域をドラッグして原点を外すと両方 $0$ に一致します！`;
+            banner.innerHTML = `<strong>特異点が領域 D 内部にある</strong> 境界循環は $2\\pi \\approx 6.2832$ だが、$r>0$ での回転積分は $0$ で、通常のグリーンの定理は成り立たない。領域をドラッグして原点を外すと両方 $0$ に一致`;
           } else {
             banner.classList.remove("is-warn");
-            banner.innerHTML = `<strong>グリーンの定理 成立確認！</strong> 循環形式（左辺 ${res.circulation.toFixed(3)} ＝ 右辺 ${res.areaCurl.toFixed(3)}）も、発散形式（左辺 ${res.outwardFlux.toFixed(3)} ＝ 右辺 ${res.areaDiv.toFixed(3)}）も高精度に一致しています。`;
+            banner.innerHTML = `<strong>グリーンの定理 成立</strong> 循環形式（左辺 ${res.circulation.toFixed(3)} ＝ 右辺 ${res.areaCurl.toFixed(3)}）も発散形式（左辺 ${res.outwardFlux.toFixed(3)} ＝ 右辺 ${res.areaDiv.toFixed(3)}）も一致`;
           }
           if (window.VC_RENDER_MATH) window.VC_RENDER_MATH(banner);
         }
@@ -1396,7 +1396,7 @@
 
         if (banner) {
           banner.classList.remove("is-warn");
-          banner.innerHTML = `<strong>ガウスの発散定理 成立確認！</strong> 球面を貫く外向き総流束（${res.surfaceFlux.toFixed(3)}）と、内部の湧き出し総量（${res.volumeDiv.toFixed(3)}）が一致します。強さ $a$ を負にすると流束矢印が一斉に内向き（寒色）へ反転します。`;
+          banner.innerHTML = `<strong>ガウスの発散定理 成立</strong> 球面を貫く外向き総流束（${res.surfaceFlux.toFixed(3)}）と内部の湧き出し総量（${res.volumeDiv.toFixed(3)}）が一致。強さ $a$ を負にすると流束矢印が内向き（寒色）に反転`;
           if (window.VC_RENDER_MATH) window.VC_RENDER_MATH(banner);
         }
       } else {
@@ -1492,7 +1492,7 @@
 
         if (banner) {
           banner.classList.remove("is-warn");
-          banner.innerHTML = `<strong>ストークスの定理・曲面変形不変性を実証！</strong> 高さ $h = ${domeH.toFixed(2)}$ を動かすと曲面の表面積は <strong>${res.surfaceArea.toFixed(2)}</strong> に変化しますが、回転流束（${res.curlFlux.toFixed(3)}）は境界円周の循環（${res.circulation.toFixed(3)}）と常に一致します！`;
+          banner.innerHTML = `<strong>ストークスの定理・曲面変形不変性</strong> 高さ $h = ${domeH.toFixed(2)}$ を動かすと表面積は <strong>${res.surfaceArea.toFixed(2)}</strong> に変わるが、回転流束（${res.curlFlux.toFixed(3)}）は境界円周の循環（${res.circulation.toFixed(3)}）と常に一致`;
           if (window.VC_RENDER_MATH) window.VC_RENDER_MATH(banner);
         }
       }
