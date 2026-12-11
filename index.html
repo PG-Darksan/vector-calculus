@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ベクトル解析アトラス — grad・div・rotと積分定理を動く図で</title>
-  <meta name="description" content="高校の内積・外積から、フルネ＝セレの公式、grad・div・rot、曲線座標、線積分、グリーン・ガウス・ストークスの定理、微分形式までの全12章。5つの動く実験室、演習クイズ20問、用語・公式辞典48語を収録">
+  <title>ベクトル解析アトラス — 全36本の解説動画と動く実験室で学ぶ grad・div・rot・積分定理</title>
+  <meta name="description" content="高校の内積・外積から、フルネ＝セレの公式、grad・div・rot、曲線座標、線積分、グリーン・ガウス・ストークスの定理、微分形式まで。全36本のHD図解アニメーション解説動画、全12章、5つの動く実験室、演習クイズ20問、用語辞典48語を収録">
   <link rel="canonical" href="https://pg-darksan.github.io/vector-calculus/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ベクトル解析アトラス — grad・div・rotと積分定理を動く図で">
-  <meta property="og:description" content="高校の内積・外積から、フルネ＝セレの公式、grad・div・rot、曲線座標、線積分、グリーン・ガウス・ストークスの定理、微分形式までの全12章。5つの動く実験室、演習クイズ20問、用語・公式辞典48語を収録">
+  <meta property="og:title" content="ベクトル解析アトラス — 全36本の解説動画と動く実験室で学ぶ grad・div・rot・積分定理">
+  <meta property="og:description" content="高校の内積・外積から、フルネ＝セレの公式、grad・div・rot、曲線座標、線積分、グリーン・ガウス・ストークスの定理、微分形式まで。全36本のHD図解アニメーション解説動画、全12章、5つの動く実験室、演習クイズ20問、用語辞典48語を収録">
   <meta property="og:url" content="https://pg-darksan.github.io/vector-calculus/">
   <meta property="og:site_name" content="ベクトル解析アトラス">
   <meta property="og:locale" content="ja_JP">
@@ -23,7 +23,7 @@
     "name": "ベクトル解析アトラス",
     "alternateName": "Vector Calculus Atlas",
     "url": "https://pg-darksan.github.io/vector-calculus/",
-    "description": "高校のベクトルから grad・div・rot、三大積分定理、微分形式までを全12章と5つの動く実験室で学ぶサイト",
+    "description": "高校のベクトルから grad・div・rot、三大積分定理、微分形式までを全36本のHD解説動画・全12章・5つの動く実験室で学ぶサイト",
     "inLanguage": "ja"
   }
   </script>
@@ -67,6 +67,7 @@
       </a>
 
       <nav class="main-nav" aria-label="メインナビゲーション">
+        <a class="nav-link" href="#videos">解説動画 (36本)</a>
         <a class="nav-link" href="#curriculum">全12章カリキュラム</a>
         <a class="nav-link" href="#labs">動く実験室 (5ラボ)</a>
         <a class="nav-link" href="#reference">統一マップ・公式</a>
@@ -122,6 +123,7 @@
   </header>
 
   <nav class="mobile-drawer" id="mobile-drawer" aria-label="モバイルナビゲーション">
+    <a class="nav-link" href="#videos">解説動画 (36本)</a>
     <a class="nav-link" href="#curriculum">全12章カリキュラム</a>
     <a class="nav-link" href="#labs">動く実験室 (5ラボ)</a>
     <a class="nav-link" href="#reference">統一マップ・公式</a>
@@ -134,19 +136,24 @@
       <div class="container hero-grid">
         <div>
           <p class="hero-kicker">VECTOR CALCULUS ATLAS · HIGH SCHOOL TO UNIVERSITY</p>
-          <h1 class="hero-title">流れと場のベクトル解析を、<br />数式と動く実験室で掴む。</h1>
+          <h1 class="hero-title">流れと場のベクトル解析を、<br />解説動画と動く実験室で掴む。</h1>
           <p class="hero-lead">
-            高校の内積・外積から、空間曲線のフルネ＝セレ動標構、$\operatorname{grad}\cdot\operatorname{div}\cdot\operatorname{rot}$、直交曲線座標、そしてグリーン・ガウス・ストークスの三大積分定理と微分形式 $\int_M d\omega = \int_{\partial M}\omega$ による統一まで。大学のベクトル解析を全12章と5つの動くシミュレーターで学ぶ。
+            高校の内積・外積から、空間曲線のフルネ＝セレ動標構、$\operatorname{grad}\cdot\operatorname{div}\cdot\operatorname{rot}$、直交曲線座標、そしてグリーン・ガウス・ストークスの三大積分定理と微分形式 $\int_M d\omega = \int_{\partial M}\omega$ による統一まで。全36本のHD図解アニメーション解説動画、全12章、5つの動くシミュレーターで学ぶ。
           </p>
           <div class="hero-cta-row">
-            <a class="btn btn-primary" href="#curriculum">第1章から体系的に学ぶ</a>
-            <a class="btn btn-secondary" href="#labs">動く実験室で試す</a>
+            <a class="btn btn-primary" href="#videos">解説動画を見る（全36本）</a>
+            <a class="btn btn-secondary" href="#curriculum">第1章から体系的に学ぶ</a>
+            <a class="btn btn-ghost" href="#labs">動く実験室で試す</a>
           </div>
 
-          <div class="hero-metrics" aria-label="サイト構成の規模">
+          <div class="hero-metrics hero-metrics-5" aria-label="サイト構成の規模">
+            <div class="hero-metric">
+              <span class="hero-metric-num">36本</span>
+              <span class="hero-metric-label">HD図解解説動画</span>
+            </div>
             <div class="hero-metric">
               <span class="hero-metric-num">12章</span>
-              <span class="hero-metric-label">高校〜大学・発展まで</span>
+              <span class="hero-metric-label">高校〜大学・発展</span>
             </div>
             <div class="hero-metric">
               <span class="hero-metric-num">5ラボ</span>
@@ -183,6 +190,147 @@
               <span class="readout-tag"><span class="dot-cerulean"></span>位置 <strong id="hero-readout-pos">(0.00, 0.65)</strong></span>
               <span class="readout-tag"><span class="dot-warm"></span>div <strong id="hero-readout-div">0.00</strong></span>
               <span class="readout-tag"><span class="dot-teal"></span>rot_z <strong id="hero-readout-rot">0.00</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 00: Featured HD Video Lecture Theater (All 36 Motion-Graphics Videos) -->
+    <section class="section section-alt video-theater-section" id="videos" aria-label="ベクトル解析 解説動画シアター（全36本）">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">VIDEO LECTURE THEATER · 全36本 HD図解アニメーション動画</p>
+            <h2 class="section-title">動く図解で一気に掴む「ベクトル解析 解説動画シアター」</h2>
+            <p class="section-desc">
+              内積・外積からフルネ＝セレ、grad・div・rot、三大積分定理、マクスウェル方程式、頻出の罠まで全36本を収録。ここから連続視聴できるほか、全12章・全5ラボ・物理架橋・頻出の罠の本文内にも関連動画を配置
+            </p>
+          </div>
+
+          <div class="progress-strip" aria-label="動画視聴進捗">
+            <span class="mono" id="video-watched-text" style="font-size:0.82rem;font-weight:700;">0 / 36 本 視聴済</span>
+            <div class="progress-track">
+              <div class="progress-fill" id="video-watched-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="theater-shell">
+          <div class="theater-toolbar">
+            <div class="preset-row" id="theater-cat-bar" role="tablist" aria-label="動画ステージ絞り込み"></div>
+            <div class="theater-toolbar-right">
+              <input
+                type="search"
+                id="theater-search-input"
+                class="theater-search-input"
+                placeholder="動画を検索（例：ストークス, 剪断流, 球座標, 罠）"
+                aria-label="解説動画を検索"
+              />
+              <label class="theater-autonext-toggle">
+                <input type="checkbox" id="theater-autonext" checked />
+                <span>連続再生</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="video-theater-grid">
+            <!-- Left: Main Cinema Player -->
+            <div class="theater-player-col">
+              <div class="video-stage" id="theater-stage">
+                <video
+                  id="theater-video"
+                  controls
+                  playsinline
+                  preload="none"
+                  poster="./videos/posters/00-atlas-overview.jpg"
+                >
+                  <source src="./videos/00-atlas-overview.mp4" type="video/mp4" />
+                </video>
+                <button type="button" class="video-play-cover" id="theater-play-cover" aria-label="動画を再生">
+                  <span class="video-play-circle">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <polygon points="6,4 20,12 6,20"></polygon>
+                    </svg>
+                  </span>
+                </button>
+                <span class="video-duration-badge" id="theater-duration">0:18</span>
+
+                <!-- Clickable corner pill during baked-in HisatorNotebook outro (icon + text only) -->
+                <a
+                  class="video-outro-pill"
+                  id="theater-outro-pill"
+                  href="https://hisator-notebook.com/"
+                  target="_blank"
+                  rel="sponsored noopener noreferrer"
+                  hidden
+                >
+                  <img src="./assets/hisator-logo.png" width="22" height="22" alt="" aria-hidden="true" />
+                  <span>HisatorNotebook 公式サイトへ ↗</span>
+                </a>
+
+                <!-- Interactive End-Card on video completion (Icon + Text ONLY, no app UI) -->
+                <div class="video-end-ad" id="theater-end-ad" hidden>
+                  <div class="video-end-ad-inner">
+                    <img
+                      class="video-end-ad-icon"
+                      src="./assets/hisator-logo.png"
+                      width="76"
+                      height="76"
+                      alt="HisatorNotebook"
+                      decoding="async"
+                    />
+                    <span class="video-end-ad-badge">PR · 広告</span>
+                    <h4 class="video-end-ad-brand">HisatorNotebook</h4>
+                    <p class="video-end-ad-copy">マインドマップ・ノート・PDF・AI を 1 つのアプリに</p>
+                    <p class="video-end-ad-sub">Windows / Android 対応 · hisator-notebook.com</p>
+                    <div class="video-end-ad-actions">
+                      <a
+                        class="btn btn-warm btn-sm"
+                        href="https://hisator-notebook.com/"
+                        target="_blank"
+                        rel="sponsored noopener noreferrer"
+                      >
+                        公式サイトへ ↗
+                      </a>
+                      <button type="button" class="btn btn-ghost btn-sm video-end-btn" id="theater-replay-btn">
+                        ↻ もう一度見る
+                      </button>
+                      <button type="button" class="btn btn-primary btn-sm video-end-btn" id="theater-end-next-btn">
+                        次の動画へ →
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="theater-meta-card" id="theater-meta-card">
+                <div class="theater-meta-top">
+                  <div class="theater-meta-badges">
+                    <span class="video-num-pill mono" id="theater-num-pill">#00 / 36</span>
+                    <span class="video-stage-pill" id="theater-stage-pill">全体導入</span>
+                    <span class="video-watched-chip" id="theater-watched-chip" hidden>✓ 視聴済</span>
+                  </div>
+                  <div class="theater-nav-btns">
+                    <button type="button" class="btn btn-ghost btn-xs" id="theater-prev-btn">← 前の動画</button>
+                    <button type="button" class="btn btn-primary btn-xs" id="theater-next-btn">次の動画 →</button>
+                  </div>
+                </div>
+                <h3 class="theater-video-title" id="theater-title">ベクトル解析の全体像：流れと場から一般ストークスへ</h3>
+                <div class="theater-formula-line" id="theater-formula"></div>
+                <p class="theater-video-desc" id="theater-desc"></p>
+                <div class="theater-beats-row" id="theater-beats"></div>
+                <div class="theater-deep-links" id="theater-deep-links"></div>
+              </div>
+            </div>
+
+            <!-- Right: Scrollable 36-Video Playlist -->
+            <div class="theater-playlist-col">
+              <div class="theater-playlist-head">
+                <span class="mono" id="theater-list-count">36 本の解説動画</span>
+                <span class="theater-playlist-hint">クリックで即再生</span>
+              </div>
+              <div class="theater-playlist" id="theater-playlist" role="list"></div>
             </div>
           </div>
         </div>
@@ -629,6 +777,7 @@
               <tbody id="unified-theorems-tbody"></tbody>
             </table>
           </div>
+          <div class="inline-video-strip" id="unified-videos-strip" aria-label="積分定理の関連解説動画"></div>
         </div>
 
         <!-- 3b. Coordinate Systems Switcher -->
@@ -754,13 +903,14 @@
             </span>
           </a>
           <p>
-            内積・外積・空間曲線・フルネ＝セレ・勾配／発散／回転・ラプラシアン・円柱＆球座標・線積分・面積分・グリーン／ガウス／ストークスの定理・ヘルムホルツ分解・微分形式までを、数式と5つの動く実験室で学べるオープン学習サイト
+            内積・外積・空間曲線・フルネ＝セレ・勾配／発散／回転・ラプラシアン・円柱＆球座標・線積分・面積分・グリーン／ガウス／ストークスの定理・ヘルムホルツ分解・微分形式までを、全36本のHD解説動画と5つの動く実験室で学べるオープン学習サイト
           </p>
         </div>
 
         <div>
           <h3 class="footer-links-title">クイックリンク</h3>
           <ul class="footer-links">
+            <li><a href="#videos">解説動画シアター (36本)</a></li>
             <li><a href="#curriculum">全12章カリキュラム</a></li>
             <li><a href="#labs">動く実験室 (5ラボ)</a></li>
             <li><a href="#reference">積分定理の統一マップ</a></li>
@@ -816,12 +966,76 @@
           type="search"
           id="search-modal-input"
           class="search-modal-input"
-          placeholder="章・実験室・定理・用語を検索（例：ストークス, 発散, フルネ, 球座標, ヘルムホルツ）"
+          placeholder="動画・章・実験室・定理・用語を検索（例：ストークス, 発散, フルネ, 球座標, 剪断流）"
           autocomplete="off"
         />
         <button type="button" class="btn btn-ghost btn-xs" id="close-search-btn">ESC</button>
       </div>
       <div class="search-modal-results" id="search-modal-results"></div>
+    </div>
+  </div>
+
+  <!-- Global HD Video Lightbox Modal -->
+  <div class="modal-backdrop video-modal-backdrop" id="video-modal-backdrop" hidden>
+    <div class="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+      <div class="video-modal-head">
+        <div class="video-modal-head-left">
+          <span class="video-num-pill mono" id="video-modal-num">#00</span>
+          <span class="video-stage-pill" id="video-modal-stage">Stage</span>
+          <h3 class="video-modal-title" id="video-modal-title">解説動画</h3>
+        </div>
+        <button type="button" class="btn btn-ghost btn-xs" id="close-video-modal-btn" aria-label="動画を閉じる">✕ 閉じる</button>
+      </div>
+      <div class="video-stage" id="modal-video-stage">
+        <video id="modal-video" controls playsinline preload="none"></video>
+        <a
+          class="video-outro-pill"
+          id="modal-outro-pill"
+          href="https://hisator-notebook.com/"
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          hidden
+        >
+          <img src="./assets/hisator-logo.png" width="22" height="22" alt="" aria-hidden="true" />
+          <span>HisatorNotebook 公式サイトへ ↗</span>
+        </a>
+        <div class="video-end-ad" id="modal-end-ad" hidden>
+          <div class="video-end-ad-inner">
+            <img
+              class="video-end-ad-icon"
+              src="./assets/hisator-logo.png"
+              width="72"
+              height="72"
+              alt="HisatorNotebook"
+              decoding="async"
+            />
+            <span class="video-end-ad-badge">PR · 広告</span>
+            <h4 class="video-end-ad-brand">HisatorNotebook</h4>
+            <p class="video-end-ad-copy">マインドマップ・ノート・PDF・AI を 1 つのアプリに</p>
+            <p class="video-end-ad-sub">Windows / Android 対応 · hisator-notebook.com</p>
+            <div class="video-end-ad-actions">
+              <a
+                class="btn btn-warm btn-sm"
+                href="https://hisator-notebook.com/"
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+              >
+                公式サイトへ ↗
+              </a>
+              <button type="button" class="btn btn-ghost btn-sm video-end-btn" id="modal-replay-btn">
+                ↻ もう一度見る
+              </button>
+              <button type="button" class="btn btn-primary btn-sm video-end-btn" id="modal-next-btn">
+                次の動画へ →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="video-modal-foot">
+        <div class="video-modal-formula" id="video-modal-formula"></div>
+        <p class="video-modal-desc" id="video-modal-desc"></p>
+      </div>
     </div>
   </div>
 </body>

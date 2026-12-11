@@ -1360,6 +1360,1127 @@
     { cat: "発展・物理", term: "微分形式と一般ストークス定理", en: "Differential Forms & Generalized Stokes", def: "grad・rot・div を外微分 $d$ に統一し、全積分定理を1行に集約する現代幾何学の枠組み。", formula: "$\\int_M d\\omega = \\int_{\\partial M}\\omega$" }
   ];
 
+  /* ------------------------------------------------------------------------
+     8. HD Motion-Graphics Explainer Video Library (36 Videos across all topics)
+        Each video concludes with an icon + text HisatorNotebook sponsor card.
+     ------------------------------------------------------------------------ */
+  const VIDEO_CATEGORIES = [
+    {
+      "id": "all",
+      "label": "すべて (36本)"
+    },
+    {
+      "id": "overview",
+      "label": "全体導入"
+    },
+    {
+      "id": "1",
+      "label": "Stage 1 · 基礎・曲線・勾配"
+    },
+    {
+      "id": "2",
+      "label": "Stage 2 · 発散・回転・曲線座標"
+    },
+    {
+      "id": "3",
+      "label": "Stage 3 · 線・面積分・三大定理"
+    },
+    {
+      "id": "4",
+      "label": "Stage 4 · 物理・微分形式・罠"
+    }
+  ];
+
+  const VIDEOS = [
+    {
+      "id": "00-atlas-overview",
+      "num": "00",
+      "stage": "overview",
+      "stageLabel": "全体導入",
+      "chapterIds": [
+        "ch1",
+        "ch12"
+      ],
+      "labIds": [
+        "lab-field2d"
+      ],
+      "refTargets": [
+        "unified"
+      ],
+      "accent": "cerulean",
+      "title": "ベクトル解析の全体像：流れと場から一般ストークスへ",
+      "shortTitle": "ベクトル解析の全体像",
+      "desc": "高校の内積・外積から、grad・div・rot の3大微分演算子、グリーン・ガウス・ストークスの三大積分定理、そして一般ストークスの定理 ∫M dω = ∫∂M ω への統一ロードマップを俯瞰。",
+      "formula": "$\\int_M d\\omega = \\int_{\\partial M} \\omega$",
+      "formulaPlain": "∫M dω = ∫∂M ω",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/00-atlas-overview.mp4",
+      "poster": "./videos/posters/00-atlas-overview.jpg",
+      "beats": [
+        "STEP 1 · 局所の3演算子",
+        "STEP 2 · 三大積分定理",
+        "STEP 3 · 微分形式による大統一"
+      ]
+    },
+    {
+      "id": "01-dot-cross-product",
+      "num": "01",
+      "stage": "1",
+      "stageLabel": "Stage 1 · 第1章",
+      "chapterIds": [
+        "ch1"
+      ],
+      "labIds": [
+        "lab-curve3d"
+      ],
+      "refTargets": [],
+      "accent": "cerulean",
+      "title": "内積（射影）と外積（右ねじ法線・面積）の幾何",
+      "shortTitle": "内積と外積の幾何",
+      "desc": "内積 a·b が表す正射影の長さと、外積 a×b が生む平行四辺形の面積・右ねじ方向の法線ベクトルを3D回転アニメーションで直感的に比較。",
+      "formula": "$\\mathbf{a}\\cdot\\mathbf{b}=|\\mathbf{a}||\\mathbf{b}|\\cos\\theta,\\quad |\\mathbf{a}\\times\\mathbf{b}|=|\\mathbf{a}||\\mathbf{b}|\\sin\\theta$",
+      "formulaPlain": "a·b = |a||b|cosθ, |a×b| = |a||b|sinθ",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/01-dot-cross-product.mp4",
+      "poster": "./videos/posters/01-dot-cross-product.jpg",
+      "beats": [
+        "STEP 1 · 内積は「射影の積」",
+        "STEP 2 · 外積の大きさは面積",
+        "STEP 3 · 右ねじ方向の法線"
+      ]
+    },
+    {
+      "id": "02-triple-products",
+      "num": "02",
+      "stage": "1",
+      "stageLabel": "Stage 1 · 第1章",
+      "chapterIds": [
+        "ch1"
+      ],
+      "labIds": [],
+      "refTargets": [],
+      "accent": "cerulean",
+      "title": "スカラー三重積（平行六面体の体積）と三重積展開",
+      "shortTitle": "スカラー三重積・体積",
+      "desc": "3ベクトル a, b, c が張る平行六面体の符号付き体積が底面積 |b×c| × 高さ = a·(b×c) で求まる仕組みと、BAC-CAB公式の幾何学的意味を可視化。",
+      "formula": "$V = \\bigl|\\mathbf{a}\\cdot(\\mathbf{b}\\times\\mathbf{c})\\bigr| = \\bigl|\\det[\\mathbf{a},\\mathbf{b},\\mathbf{c}]\\bigr|$",
+      "formulaPlain": "V = |a·(b×c)| = |det[a,b,c]|",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/02-triple-products.mp4",
+      "poster": "./videos/posters/02-triple-products.jpg",
+      "beats": [
+        "STEP 1 · 底面の外積ベクトル",
+        "STEP 2 · 高さ方向への射影",
+        "STEP 3 · 共面条件と BAC-CAB"
+      ]
+    },
+    {
+      "id": "03-arc-length-tangent",
+      "num": "03",
+      "stage": "1",
+      "stageLabel": "Stage 1 · 第2章",
+      "chapterIds": [
+        "ch2"
+      ],
+      "labIds": [
+        "lab-curve3d"
+      ],
+      "refTargets": [],
+      "accent": "cerulean",
+      "title": "空間曲線の速度・弧長パラメータと単位接線 T",
+      "shortTitle": "弧長パラメータと単位接線",
+      "desc": "一般パラメータ t では速度 |r'(t)| が変化しても、弧長 s(t)=∫|r'(u)|du で再パラメータ化すれば常に単位速さ |dr/ds|=1 の単位接線ベクトル T が得られる。",
+      "formula": "$s(t)=\\int_{t_0}^{t}\\|\\mathbf{r}'(u)\\|\\,du,\\qquad \\mathbf{T}(s)=\\frac{d\\mathbf{r}}{ds}=\\frac{\\mathbf{r}'(t)}{\\|\\mathbf{r}'(t)\\|}$",
+      "formulaPlain": "s(t) = ∫|r'(u)|du, T = dr/ds",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/03-arc-length-tangent.mp4",
+      "poster": "./videos/posters/03-arc-length-tangent.jpg",
+      "beats": [
+        "STEP 1 · パラメータ速度のばらつき",
+        "STEP 2 · 弧長 s による自然目盛り",
+        "STEP 3 · 単位接線 T と直交性"
+      ]
+    },
+    {
+      "id": "04-frenet-serret-frame",
+      "num": "04",
+      "stage": "1",
+      "stageLabel": "Stage 1 · 第2章",
+      "chapterIds": [
+        "ch2"
+      ],
+      "labIds": [
+        "lab-curve3d"
+      ],
+      "refTargets": [],
+      "accent": "cerulean",
+      "title": "フルネ＝セレ動標構 (T, N, B)・接触円・曲率 κ と捩率 τ",
+      "shortTitle": "フルネ＝セレ動標構と接触円",
+      "desc": "空間曲線に沿って滑る正規直交基底 (T, N, B)、カーブに密着する接触円（半径 1/κ）、および曲率 κ と捩率 τ が曲線の形を一意に決める仕組みを3Dで解説。",
+      "formula": "$\\frac{d\\mathbf{T}}{ds}=\\kappa\\mathbf{N},\\quad \\frac{d\\mathbf{N}}{ds}=-\\kappa\\mathbf{T}+\\tau\\mathbf{B},\\quad \\frac{d\\mathbf{B}}{ds}=-\\tau\\mathbf{N}$",
+      "formulaPlain": "T'=κN, N'=-κT+τB, B'=-τN",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/04-frenet-serret-frame.mp4",
+      "poster": "./videos/posters/04-frenet-serret-frame.jpg",
+      "beats": [
+        "STEP 1 · 動く3軸 (T, N, B)",
+        "STEP 2 · 接触円と曲率 κ",
+        "STEP 3 · 捩率 τ による平面脱出"
+      ]
+    },
+    {
+      "id": "05-trefoil-viviani",
+      "num": "05",
+      "stage": "1",
+      "stageLabel": "Stage 1 · 第2章",
+      "chapterIds": [
+        "ch2"
+      ],
+      "labIds": [
+        "lab-curve3d"
+      ],
+      "refTargets": [],
+      "accent": "cerulean",
+      "title": "三葉結び目とヴィヴィアーニ曲線：変化する曲率 κ と捩率 τ",
+      "shortTitle": "三葉結び目とヴィヴィアーニ曲線",
+      "desc": "定数 κ, τ を持つ常螺旋とは異なり、三葉結び目や球面上のヴィヴィアーニ曲線では位置ごとに曲率 κ(t) と捩率 τ(t) が劇的に変動する様子を3D観察。",
+      "formula": "$\\kappa(t)=\\frac{\\|\\mathbf{r}'\\times\\mathbf{r}''\\|}{\\|\\mathbf{r}'\\|^3},\\qquad \\tau(t)=\\frac{(\\mathbf{r}'\\times\\mathbf{r}'')\\cdot\\mathbf{r}'''}{\\|\\mathbf{r}'\\times\\mathbf{r}''\\|^2}$",
+      "formulaPlain": "κ = |r'×r''|/|r'|³, τ = (r'×r'')·r'''/|r'×r''|²",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/05-trefoil-viviani.mp4",
+      "poster": "./videos/posters/05-trefoil-viviani.jpg",
+      "beats": [
+        "STEP 1 · 三葉結び目の3Dトポロジー",
+        "STEP 2 · 接触円の伸縮",
+        "STEP 3 · 球面と円柱の交線（ヴィヴィアーニ）"
+      ]
+    },
+    {
+      "id": "06-gradient-steepest",
+      "num": "06",
+      "stage": "1",
+      "stageLabel": "Stage 1 · 第3章",
+      "chapterIds": [
+        "ch3"
+      ],
+      "labIds": [
+        "lab-field2d"
+      ],
+      "refTargets": [],
+      "accent": "cerulean",
+      "title": "勾配 grad φ：等高線への直交と最急上昇方向",
+      "shortTitle": "勾配 grad φ と等高線直交",
+      "desc": "スカラー場 φ(x,y) の等高線マップ上で、勾配ベクトル ∇φ が常に等高線に直交し、等高線が密な急斜面ほど長い矢印として山頂を指すことを可視化。",
+      "formula": "$\\nabla\\phi = \\operatorname{grad}\\phi = \\left(\\frac{\\partial\\phi}{\\partial x},\\;\\frac{\\partial\\phi}{\\partial y},\\;\\frac{\\partial\\phi}{\\partial z}\\right)$",
+      "formulaPlain": "∇φ = (∂φ/∂x, ∂φ/∂y, ∂φ/∂z)",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/06-gradient-steepest.mp4",
+      "poster": "./videos/posters/06-gradient-steepest.jpg",
+      "beats": [
+        "STEP 1 · スカラー場と等高線",
+        "STEP 2 · 勾配ベクトル ∇φ の直交性",
+        "STEP 3 · 最急上昇と勾配降下法"
+      ]
+    },
+    {
+      "id": "07-directional-derivative",
+      "num": "07",
+      "stage": "1",
+      "stageLabel": "Stage 1 · 第3章",
+      "chapterIds": [
+        "ch3"
+      ],
+      "labIds": [
+        "lab-field2d"
+      ],
+      "refTargets": [],
+      "accent": "cerulean",
+      "title": "方向微分 D_u φ = ∇φ·u と接平面の線形近似",
+      "shortTitle": "方向微分と接平面",
+      "desc": "任意の単位方向 u への傾斜率 D_u φ = |∇φ|cosθ を角度を回しながら測定。θ=0 で最大上昇、θ=90° で等高線沿い（変化ゼロ）、θ=180° で最急降下となる。",
+      "formula": "$D_{\\mathbf{u}}\\phi = \\nabla\\phi \\cdot \\mathbf{u} = \\|\\nabla\\phi\\|\\cos\\theta\\quad (\\|\\mathbf{u}\\|=1)$",
+      "formulaPlain": "D_u φ = ∇φ·u = |∇φ|cosθ",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/07-directional-derivative.mp4",
+      "poster": "./videos/posters/07-directional-derivative.jpg",
+      "beats": [
+        "STEP 1 · 進む向き u を360°回転",
+        "STEP 2 · cos θ 則による最大・ゼロ・最小",
+        "STEP 3 · 3D等位面の法線と接平面"
+      ]
+    },
+    {
+      "id": "08-divergence-flux",
+      "num": "08",
+      "stage": "2",
+      "stageLabel": "Stage 2 · 第4章",
+      "chapterIds": [
+        "ch4"
+      ],
+      "labIds": [
+        "lab-field2d"
+      ],
+      "refTargets": [],
+      "accent": "teal",
+      "title": "発散 div F = ∇·F：微小体積からの湧き出し・吸い込み",
+      "shortTitle": "発散 div F の直感",
+      "desc": "流れの中に微小な輪（風船）を置いたとき、外へ湧き出す正味の流出密度が発散 div F。湧き出し (div>0)・吸い込み (div<0)・非圧縮 (div=0) の違いを粒子流で体感。",
+      "formula": "$\\operatorname{div}\\mathbf{F} = \\nabla\\cdot\\mathbf{F} = \\frac{\\partial F_x}{\\partial x}+\\frac{\\partial F_y}{\\partial y}+\\frac{\\partial F_z}{\\partial z}$",
+      "formulaPlain": "div F = ∂F_x/∂x + ∂F_y/∂y + ∂F_z/∂z",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/08-divergence-flux.mp4",
+      "poster": "./videos/posters/08-divergence-flux.jpg",
+      "beats": [
+        "STEP 1 · 湧き出し源 (div F > 0)",
+        "STEP 2 · 吸い込み口 (div F < 0)",
+        "STEP 3 · 非圧縮流 (div F = 0)"
+      ]
+    },
+    {
+      "id": "09-curl-paddlewheel",
+      "num": "09",
+      "stage": "2",
+      "stageLabel": "Stage 2 · 第4章",
+      "chapterIds": [
+        "ch4"
+      ],
+      "labIds": [
+        "lab-field2d"
+      ],
+      "refTargets": [],
+      "accent": "teal",
+      "title": "回転 rot F = ∇×F：微小水車で捉える局所渦度",
+      "shortTitle": "回転 rot F と微小水車",
+      "desc": "ベクトル場に極小の水車を浮かべたときの回転軸と回転の速さ（2ω）が回転 rot F。微小閉ループの単位面積あたり循環としての座標によらない定義を可視化。",
+      "formula": "$(\\nabla\\times\\mathbf{F})_z = \\frac{\\partial F_y}{\\partial x} - \\frac{\\partial F_x}{\\partial y}$",
+      "formulaPlain": "(rot F)_z = ∂F_y/∂x − ∂F_x/∂y",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/09-curl-paddlewheel.mp4",
+      "poster": "./videos/posters/09-curl-paddlewheel.jpg",
+      "beats": [
+        "STEP 1 · 剛体回転場 F = (−ωy, ωx)",
+        "STEP 2 · 右ねじの法則と回転軸",
+        "STEP 3 · 座標に依らない循環密度"
+      ]
+    },
+    {
+      "id": "10-shear-flow-vorticity",
+      "num": "10",
+      "stage": "2",
+      "stageLabel": "Stage 2 · 第4章・罠#2",
+      "chapterIds": [
+        "ch4"
+      ],
+      "labIds": [
+        "lab-field2d"
+      ],
+      "refTargets": [
+        "pitfall-2"
+      ],
+      "accent": "teal",
+      "title": "直線流でも渦がある？剪断流 F=(y, 0) の回転の直感",
+      "shortTitle": "剪断流の回転（罠#2）",
+      "desc": "「流線がまっすぐ直線なら回転ゼロ」という定番の誤解を覆す。上層ほど速い剪断流 F=(y,0) では、羽根の上側が強く押され水車が時計回りに回転（rot_z = −1 ≠ 0）。",
+      "formula": "$\\mathbf{F}(x,y)=(y,\\;0)\\;\\implies\\;(\\nabla\\times\\mathbf{F})_z = \\frac{\\partial 0}{\\partial x}-\\frac{\\partial y}{\\partial y} = -1 \\neq 0$",
+      "formulaPlain": "F=(y,0) ⇒ rot_z F = −1 ≠ 0",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/10-shear-flow-vorticity.mp4",
+      "poster": "./videos/posters/10-shear-flow-vorticity.jpg",
+      "beats": [
+        "STEP 1 · 完全に直線な流線",
+        "STEP 2 · 上下の流速差が羽根を回す",
+        "STEP 3 · 局所渦度 rot_z = −1"
+      ]
+    },
+    {
+      "id": "11-central-force-div",
+      "num": "11",
+      "stage": "2",
+      "stageLabel": "Stage 2 · 第4章",
+      "chapterIds": [
+        "ch4",
+        "ch9"
+      ],
+      "labIds": [
+        "lab-gauss-stokes"
+      ],
+      "refTargets": [],
+      "accent": "teal",
+      "title": "中心力場 r/r^p の発散：なぜ逆二乗 (p=3) だけ特別か？",
+      "shortTitle": "中心力場 r/r^p の発散",
+      "desc": "3次元空間の中心力場 F = r/r^p の発散は (3−p)/r^p。べき指数 p を連続変化させ、面積膨張 r² と減衰 1/r^(p−1) が完全相殺する逆二乗則 p=3 の奇跡を見る。",
+      "formula": "$\\nabla\\cdot\\left(\\frac{\\mathbf{r}}{r^p}\\right) = \\frac{3 - p}{r^p}\\qquad (r > 0)$",
+      "formulaPlain": "div(r/r^p) = (3 − p)/r^p",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/11-central-force-div.mp4",
+      "poster": "./videos/posters/11-central-force-div.jpg",
+      "beats": [
+        "STEP 1 · p < 3：外へ行くほど流束が増加",
+        "STEP 2 · p = 3：逆二乗則の完全釣り合い",
+        "STEP 3 · p > 3：急速減衰で吸い込み"
+      ]
+    },
+    {
+      "id": "12-zero-identities",
+      "num": "12",
+      "stage": "2",
+      "stageLabel": "Stage 2 · 第5章",
+      "chapterIds": [
+        "ch5"
+      ],
+      "labIds": [
+        "lab-field2d"
+      ],
+      "refTargets": [
+        "identities"
+      ],
+      "accent": "teal",
+      "title": "二大ゼロ恒等式：rot(grad φ)=0 と div(rot A)=0",
+      "shortTitle": "二大ゼロ恒等式",
+      "desc": "「勾配の回転はゼロ」「回転の発散はゼロ」というベクトル解析の完全系列を、山の地形の往復仕事ゼロ＆閉じた渦管の流入流出釣り合いの2つの幾何で直感理解。",
+      "formula": "$\\nabla\\times(\\nabla\\phi)=\\mathbf{0},\\qquad \\nabla\\cdot(\\nabla\\times\\mathbf{A})=0$",
+      "formulaPlain": "rot(grad φ) = 0, div(rot A) = 0",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/12-zero-identities.mp4",
+      "poster": "./videos/posters/12-zero-identities.jpg",
+      "beats": [
+        "STEP 1 · rot(grad φ) = 0 の幾何",
+        "STEP 2 · div(rot A) = 0 の幾何",
+        "STEP 3 · 微分形式の d² = 0 へ接続"
+      ]
+    },
+    {
+      "id": "13-laplacian-diffusion",
+      "num": "13",
+      "stage": "2",
+      "stageLabel": "Stage 2 · 第5章",
+      "chapterIds": [
+        "ch5"
+      ],
+      "labIds": [
+        "lab-field2d"
+      ],
+      "refTargets": [
+        "identities"
+      ],
+      "accent": "teal",
+      "title": "ラプラシアン Δφ の意味：周囲の平均との差と熱拡散",
+      "shortTitle": "ラプラシアンと拡散",
+      "desc": "ラプラシアン Δφ = div(grad φ) は「周囲の平均値 − その点の値」に比例。山では負、谷では正となり、熱伝導方程式 ∂u/∂t = αΔu が凹凸を滑らかに均す様子を可視化。",
+      "formula": "$\\Delta\\phi = \\nabla^2\\phi = \\nabla\\cdot(\\nabla\\phi) = \\frac{\\partial^2\\phi}{\\partial x^2}+\\frac{\\partial^2\\phi}{\\partial y^2}+\\frac{\\partial^2\\phi}{\\partial z^2}$",
+      "formulaPlain": "Δφ = ∇·(∇φ) = ∂²φ/∂x² + ∂²φ/∂y² + ∂²φ/∂z²",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/13-laplacian-diffusion.mp4",
+      "poster": "./videos/posters/13-laplacian-diffusion.jpg",
+      "beats": [
+        "STEP 1 · 周囲の平均とのズレ",
+        "STEP 2 · 熱拡散による平滑化",
+        "STEP 3 · 調和関数 Δφ = 0 の平均値性質"
+      ]
+    },
+    {
+      "id": "14-cylindrical-coords",
+      "num": "14",
+      "stage": "2",
+      "stageLabel": "Stage 2 · 第6章",
+      "chapterIds": [
+        "ch6"
+      ],
+      "labIds": [
+        "lab-curvilinear"
+      ],
+      "refTargets": [
+        "coords"
+      ],
+      "accent": "teal",
+      "title": "円柱座標 (ρ, φ, z) の動く基底と体積要素 ρ dρ dφ dz",
+      "shortTitle": "円柱座標と体積要素",
+      "desc": "円筒対称な問題で威力絶大な円柱座標。方位角 φ に応じて回転する正規直交基底 (e_ρ, e_φ, e_z)、スケール因子 (1, ρ, 1)、弧長 ρ dφ が生む体積要素を3D描画。",
+      "formula": "$(h_\\rho,\\;h_\\varphi,\\;h_z)=(1,\\;\\rho,\\;1),\\qquad dV = \\rho\\,d\\rho\\,d\\varphi\\,dz$",
+      "formulaPlain": "(h_ρ, h_φ, h_z) = (1, ρ, 1), dV = ρ dρ dφ dz",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/14-cylindrical-coords.mp4",
+      "poster": "./videos/posters/14-cylindrical-coords.jpg",
+      "beats": [
+        "STEP 1 · 円柱グリッドと動く3軸",
+        "STEP 2 · なぜ弧長が ρ dφ になるか",
+        "STEP 3 · ヤコビアン体積要素 dV"
+      ]
+    },
+    {
+      "id": "15-spherical-jacobian",
+      "num": "15",
+      "stage": "2",
+      "stageLabel": "Stage 2 · 第6章",
+      "chapterIds": [
+        "ch6"
+      ],
+      "labIds": [
+        "lab-curvilinear"
+      ],
+      "refTargets": [
+        "coords"
+      ],
+      "accent": "teal",
+      "title": "球座標 (r, θ, φ) のスケール因子と体積要素 r² sinθ dr dθ dφ",
+      "shortTitle": "球座標とヤコビアン dV",
+      "desc": "地球儀の緯線・経線のように、天頂角 θ を赤道から北極へ動かすと経度方向の辺 r sinθ dφ が縮み、微小体積要素 dV = r² sinθ dr dθ dφ が潰れる様子を3D観察。",
+      "formula": "$(h_r,\\;h_\\theta,\\;h_\\varphi)=(1,\\;r,\\;r\\sin\\theta),\\qquad dV = r^2\\sin\\theta\\,dr\\,d\\theta\\,d\\varphi$",
+      "formulaPlain": "dV = r² sinθ dr dθ dφ",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/15-spherical-jacobian.mp4",
+      "poster": "./videos/posters/15-spherical-jacobian.jpg",
+      "beats": [
+        "STEP 1 · 球面上の3つの直交辺",
+        "STEP 2 · 北極 θ→0 で潰れる sinθ",
+        "STEP 3 · スケール因子から全公式を統一導出"
+      ]
+    },
+    {
+      "id": "16-pitfall-moving-basis",
+      "num": "16",
+      "stage": "2",
+      "stageLabel": "Stage 2 · 罠#3",
+      "chapterIds": [
+        "ch6"
+      ],
+      "labIds": [
+        "lab-curvilinear"
+      ],
+      "refTargets": [
+        "pitfall-3"
+      ],
+      "accent": "teal",
+      "title": "頻出の罠：曲線座標の基底ベクトルは空間微分で回転する",
+      "shortTitle": "動く基底の微分（罠#3）",
+      "desc": "デカルト座標の (i, j, k) と違い、極・円柱座標の e_ρ, e_φ は定数ではない。∂e_ρ/∂φ = e_φ と ∂e_φ/∂φ = −e_ρ を幾何学的に導き、発散に 1/ρ 項が現れる理由を解明。",
+      "formula": "$\\frac{\\partial \\mathbf{e}_\\rho}{\\partial\\varphi}=\\mathbf{e}_\\varphi,\\qquad \\frac{\\partial \\mathbf{e}_\\varphi}{\\partial\\varphi}=-\\mathbf{e}_\\rho$",
+      "formulaPlain": "∂e_ρ/∂φ = e_φ, ∂e_φ/∂φ = −e_ρ",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/16-pitfall-moving-basis.mp4",
+      "poster": "./videos/posters/16-pitfall-moving-basis.jpg",
+      "beats": [
+        "STEP 1 · 隣り合う点の基底を重ねる",
+        "STEP 2 · 差ベクトル Δe_ρ は接線向き",
+        "STEP 3 · 発散に 1/ρ が現れる本当の理由"
+      ]
+    },
+    {
+      "id": "17-line-integral-work",
+      "num": "17",
+      "stage": "3",
+      "stageLabel": "Stage 3 · 第7章",
+      "chapterIds": [
+        "ch7"
+      ],
+      "labIds": [
+        "lab-line-green"
+      ],
+      "refTargets": [],
+      "accent": "warm",
+      "title": "線積分 ∫C F·dr：力場に沿う仕事と接線成分の積み上げ",
+      "shortTitle": "線積分と仕事の積み上げ",
+      "desc": "曲線 C 上を動く粒子に働く力場 F の「進行方向成分 F·dr」を1ステップずつ積み上げる様子と、リアルタイム仕事グラフの積分値を視覚化。",
+      "formula": "$W = \\int_C \\mathbf{F}\\cdot d\\mathbf{r} = \\int_a^b \\mathbf{F}\\bigl(\\mathbf{r}(t)\\bigr)\\cdot\\mathbf{r}'(t)\\,dt$",
+      "formulaPlain": "W = ∫C F·dr = ∫ F(r(t))·r'(t) dt",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/17-line-integral-work.mp4",
+      "poster": "./videos/posters/17-line-integral-work.jpg",
+      "beats": [
+        "STEP 1 · 曲線 C を微小変位 dr に分割",
+        "STEP 2 · 追い風で増加・向かい風で減少",
+        "STEP 3 · 全体の総和が線積分"
+      ]
+    },
+    {
+      "id": "18-conservative-path-indep",
+      "num": "18",
+      "stage": "3",
+      "stageLabel": "Stage 3 · 第7章",
+      "chapterIds": [
+        "ch7"
+      ],
+      "labIds": [
+        "lab-line-green"
+      ],
+      "refTargets": [
+        "unified"
+      ],
+      "accent": "warm",
+      "title": "保存場と経路独立性：どの道を通っても φ(B) − φ(A)",
+      "shortTitle": "保存場と経路独立性",
+      "desc": "勾配場 F = ∇φ では、始点 A から終点 B への2つの曲線 C₁, C₂ をどれだけ変形しても仕事が完全に φ(B)−φ(A) で一致する一方、渦場では経路ごとに値が分裂する対比。",
+      "formula": "$\\int_C \\nabla\\phi\\cdot d\\mathbf{r} = \\phi(B) - \\phi(A)\\qquad (\\text{経路に依らない})$",
+      "formulaPlain": "∫C ∇φ·dr = φ(B) − φ(A)",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/18-conservative-path-indep.mp4",
+      "poster": "./videos/posters/18-conservative-path-indep.jpg",
+      "beats": [
+        "STEP 1 · 保存場（勾配場）で2経路を比較",
+        "STEP 2 · 標高差 φ(B)−φ(A) だけで決定",
+        "STEP 3 · 非保存場（渦場）との決定的違い"
+      ]
+    },
+    {
+      "id": "19-punctured-vortex-trap",
+      "num": "19",
+      "stage": "3",
+      "stageLabel": "Stage 3 · 第7章・罠#1",
+      "chapterIds": [
+        "ch7",
+        "ch8"
+      ],
+      "labIds": [
+        "lab-line-green"
+      ],
+      "refTargets": [
+        "pitfall-1"
+      ],
+      "accent": "warm",
+      "title": "ポアンカレの補題と穴あき渦場：rot F=0 なのに循環 2π",
+      "shortTitle": "穴あき渦場・単連結の罠",
+      "desc": "大学試験最頻出の反例 F = (−y, x)/(x²+y²)。原点以外すべて rot F = 0 なのに、閉ループが原点（穴）を跨いで取り囲んだ瞬間に循環が 0 から 2π へ跳ね上がるトポロジーの罠。",
+      "formula": "$\\mathbf{F}=\\frac{(-y,\\;x)}{x^2+y^2}:\\quad \\operatorname{rot}_z\\mathbf{F}=0\\;(r>0),\\quad \\oint_{C}\\mathbf{F}\\cdot d\\mathbf{r}=2\\pi$",
+      "formulaPlain": "rot F = 0 (r>0) なのに ∮ F·dr = 2π",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/19-punctured-vortex-trap.mp4",
+      "poster": "./videos/posters/19-punctured-vortex-trap.jpg",
+      "beats": [
+        "STEP 1 · 原点以外のいたる所で rot F = 0",
+        "STEP 2 · ループが原点（特異点）を囲む瞬間",
+        "STEP 3 · 偏角 θ の多価性と単連結性"
+      ]
+    },
+    {
+      "id": "20-green-circulation",
+      "num": "20",
+      "stage": "3",
+      "stageLabel": "Stage 3 · 第8章",
+      "chapterIds": [
+        "ch8"
+      ],
+      "labIds": [
+        "lab-line-green"
+      ],
+      "refTargets": [
+        "unified"
+      ],
+      "accent": "warm",
+      "title": "グリーンの定理（循環形式）：内部辺の相殺と小渦の総和",
+      "shortTitle": "グリーンの定理（循環形式）",
+      "desc": "閉領域 D を無数の微小セルに分割すると、隣り合うセルの共有辺は逆向きの矢印で完全に相殺し、外周 ∂D の循環だけが残る——グリーンの定理の証明の本質を鮮やかに可視化。",
+      "formula": "$\\oint_{\\partial D}\\bigl(P\\,dx + Q\\,dy\\bigr) = \\iint_D \\left(\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y}\\right) dx\\,dy$",
+      "formulaPlain": "∮∂D (Pdx+Qdy) = ∬D (∂Q/∂x − ∂P/∂y) dA",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/20-green-circulation.mp4",
+      "poster": "./videos/posters/20-green-circulation.jpg",
+      "beats": [
+        "STEP 1 · 領域 D を小さな反時計回りループで敷き詰める",
+        "STEP 2 · 隣り合う内部辺が逆向きに完全相殺",
+        "STEP 3 · 生き残るのは外周 ∂D のみ"
+      ]
+    },
+    {
+      "id": "21-green-flux-area",
+      "num": "21",
+      "stage": "3",
+      "stageLabel": "Stage 3 · 第8章",
+      "chapterIds": [
+        "ch8"
+      ],
+      "labIds": [
+        "lab-line-green"
+      ],
+      "refTargets": [],
+      "accent": "warm",
+      "title": "グリーンの定理（発散形式）と周回積分による面積計算",
+      "shortTitle": "グリーン発散形式と面積公式",
+      "desc": "法線フラックス版グリーンの定理 ∮ F·n ds = ∬ div F dA と、特別な場 (−y, x)/2 を代入してアステロイドなど複雑図形の面積を境界1周の線積分だけで求める応用を紹介。",
+      "formula": "$\\oint_{\\partial D}\\mathbf{F}\\cdot\\mathbf{n}\\,ds = \\iint_D (\\nabla\\cdot\\mathbf{F})\\,dA,\\qquad A = \\frac{1}{2}\\oint_{\\partial D}(x\\,dy - y\\,dx)$",
+      "formulaPlain": "∮ F·n ds = ∬ div F dA, A = (1/2)∮(xdy−ydx)",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/21-green-flux-area.mp4",
+      "poster": "./videos/posters/21-green-flux-area.jpg",
+      "beats": [
+        "STEP 1 · 2D版ガウスの発散定理",
+        "STEP 2 · rot = 2 なる場を使った面積公式",
+        "STEP 3 · アステロイド曲線への応用"
+      ]
+    },
+    {
+      "id": "22-parametric-surface-ds",
+      "num": "22",
+      "stage": "3",
+      "stageLabel": "Stage 3 · 第9章",
+      "chapterIds": [
+        "ch9"
+      ],
+      "labIds": [
+        "lab-gauss-stokes"
+      ],
+      "refTargets": [],
+      "accent": "warm",
+      "title": "パラメータ曲面 r(u,v) と面積要素ベクトル dS = (r_u × r_v) du dv",
+      "shortTitle": "パラメータ曲面と dS",
+      "desc": "2変数写像 (u,v) ↦ r(u,v) が3D空間に曲面を織り上げる仕組みと、2本の接線ベクトル r_u, r_v の外積が微小平行四辺形の面積と法線向きを同時に与える dS の構造を3D描画。",
+      "formula": "$d\\mathbf{S} = \\left(\\frac{\\partial\\mathbf{r}}{\\partial u}\\times\\frac{\\partial\\mathbf{r}}{\\partial v}\\right)du\\,dv = \\mathbf{n}\\,dS$",
+      "formulaPlain": "dS = (r_u × r_v) du dv",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/22-parametric-surface-ds.mp4",
+      "poster": "./videos/posters/22-parametric-surface-ds.jpg",
+      "beats": [
+        "STEP 1 · (u, v) 格子を3D曲面へ写像",
+        "STEP 2 · 接線ベクトル r_u, r_v が張る微小面",
+        "STEP 3 · 外積が生む面積要素ベクトル dS"
+      ]
+    },
+    {
+      "id": "23-surface-flux-orientation",
+      "num": "23",
+      "stage": "3",
+      "stageLabel": "Stage 3 · 第9章・罠#6",
+      "chapterIds": [
+        "ch9"
+      ],
+      "labIds": [
+        "lab-gauss-stokes"
+      ],
+      "refTargets": [
+        "pitfall-6"
+      ],
+      "accent": "warm",
+      "title": "流束積分 ∬ F·dS の直感と曲面の向き付け（表裏とメビウス帯）",
+      "shortTitle": "流束積分とメビウスの帯",
+      "desc": "流れを横切る網の傾き cosθ で決まる流束（フラックス）の直感と、div F = 0 でも開曲面を通る流束は 0 ではない注意点、さらに表裏を定義できないメビウスの帯を3D可視化。",
+      "formula": "$\\Phi = \\iint_S \\mathbf{F}\\cdot d\\mathbf{S} = \\iint_S (\\mathbf{F}\\cdot\\mathbf{n})\\,dS$",
+      "formulaPlain": "Φ = ∬S F·dS = ∬S (F·n) dS",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/23-surface-flux-orientation.mp4",
+      "poster": "./videos/posters/23-surface-flux-orientation.jpg",
+      "beats": [
+        "STEP 1 · 流れに対する網の角度と流束",
+        "STEP 2 · 罠#6：div F = 0 でも開曲面流束は非ゼロ",
+        "STEP 3 · メビウスの帯（向き付け不可能）"
+      ]
+    },
+    {
+      "id": "24-inverse-square-flux",
+      "num": "24",
+      "stage": "3",
+      "stageLabel": "Stage 3 · 第9・10章・罠#4",
+      "chapterIds": [
+        "ch9",
+        "ch10"
+      ],
+      "labIds": [
+        "lab-gauss-stokes"
+      ],
+      "refTargets": [
+        "pitfall-4"
+      ],
+      "accent": "warm",
+      "title": "逆二乗場 r/r³ の球面流束 4π と原点特異点のデルタ関数",
+      "shortTitle": "逆二乗流束 4π（罠#4）",
+      "desc": "球面半径 R をいくら拡大しても、場の強さ 1/R² と球面積 4πR² が打ち消し合い流束は常に 4π。r>0 で div=0 なのに流束が消えない「原点特異点」の正体 δ(r) を解明。",
+      "formula": "$\\iint_{S_R} \\frac{\\mathbf{r}}{r^3}\\cdot d\\mathbf{S} = \\frac{1}{R^2}\\cdot 4\\pi R^2 = 4\\pi\\quad (R\\text{ に依らない！})$",
+      "formulaPlain": "∬ (r/r³)·dS = 4π, ∇·(r/r³) = 4π δ(r)",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/24-inverse-square-flux.mp4",
+      "poster": "./videos/posters/24-inverse-square-flux.jpg",
+      "beats": [
+        "STEP 1 · 球面半径 R を大きく膨らませる",
+        "STEP 2 · 総流束は常に 4π で完全一定",
+        "STEP 3 · 罠#4：原点特異点への発散定理"
+      ]
+    },
+    {
+      "id": "25-gauss-divergence",
+      "num": "25",
+      "stage": "3",
+      "stageLabel": "Stage 3 · 第10章",
+      "chapterIds": [
+        "ch10"
+      ],
+      "labIds": [
+        "lab-gauss-stokes"
+      ],
+      "refTargets": [
+        "unified",
+        "physics-1"
+      ],
+      "accent": "warm",
+      "title": "ガウスの発散定理：体積内部の湧き出し総和 ＝ 閉曲面流束",
+      "shortTitle": "ガウスの発散定理",
+      "desc": "3次元立体 V を微小立方体に分割すると、内部の共有面を貫く流束は逆向きに相殺し、外表面 ∂V からの正味流出だけが残る。球面流束と体積発散積分の厳密一致を3D数値検証。",
+      "formula": "$\\iiint_V (\\nabla\\cdot\\mathbf{F})\\,dV = \\iint_{\\partial V} \\mathbf{F}\\cdot d\\mathbf{S}$",
+      "formulaPlain": "∭V (div F) dV = ∬∂V F·dS",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/25-gauss-divergence.mp4",
+      "poster": "./videos/posters/25-gauss-divergence.jpg",
+      "beats": [
+        "STEP 1 · 立体内部の湧き出しを足し上げる",
+        "STEP 2 · 隣り合う内部面の流束が完全相殺",
+        "STEP 3 · 外表面 ∂V からの総流束と完全一致"
+      ]
+    },
+    {
+      "id": "26-continuity-conservation",
+      "num": "26",
+      "stage": "3",
+      "stageLabel": "Stage 3 · 第10章・物理",
+      "chapterIds": [
+        "ch10"
+      ],
+      "labIds": [
+        "lab-gauss-stokes"
+      ],
+      "refTargets": [
+        "physics-4"
+      ],
+      "accent": "warm",
+      "title": "連続の式 ∂ρ/∂t + ∇·J = 0：発散定理から導く物理の保存則",
+      "shortTitle": "連続の式と保存則",
+      "desc": "質量・電荷・確率などあらゆる保存則の共通テンプレート。領域内の総量の減少速度が境界からの流出フラックスに等しいという積分法則から、発散定理1発で局所微分形を導出。",
+      "formula": "$\\frac{d}{dt}\\iiint_V \\rho\\,dV = -\\iint_{\\partial V}\\mathbf{J}\\cdot d\\mathbf{S}\\;\\Longrightarrow\\;\\frac{\\partial\\rho}{\\partial t}+\\nabla\\cdot\\mathbf{J}=0$",
+      "formulaPlain": "∂ρ/∂t + ∇·J = 0",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/26-continuity-conservation.mp4",
+      "poster": "./videos/posters/26-continuity-conservation.jpg",
+      "beats": [
+        "STEP 1 · 検査体積 V の収支バランス",
+        "STEP 2 · 発散定理で体積積分へ統一",
+        "STEP 3 · 局所保存則 ∂ρ/∂t + ∇·J = 0"
+      ]
+    },
+    {
+      "id": "27-stokes-theorem",
+      "num": "27",
+      "stage": "3",
+      "stageLabel": "Stage 3 · 第11章",
+      "chapterIds": [
+        "ch11"
+      ],
+      "labIds": [
+        "lab-gauss-stokes"
+      ],
+      "refTargets": [
+        "unified"
+      ],
+      "accent": "warm",
+      "title": "ストークスの定理：3D曲面上の回転流束 ＝ 境界閉曲線の循環",
+      "shortTitle": "ストークスの定理",
+      "desc": "グリーンの定理を3次元曲面 S へ昇華させたストークスの定理。曲面上を小さな循環パッチで埋め尽くすと内側の辺が相殺し、曲面を貫く rot F の流束が縁 ∂S の線積分に一致。",
+      "formula": "$\\iint_S (\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} = \\oint_{\\partial S} \\mathbf{F}\\cdot d\\mathbf{r}$",
+      "formulaPlain": "∬S (rot F)·dS = ∮∂S F·dr",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/27-stokes-theorem.mp4",
+      "poster": "./videos/posters/27-stokes-theorem.jpg",
+      "beats": [
+        "STEP 1 · 曲面 S 上の微小な回転パッチ",
+        "STEP 2 · 内部の共有エッジがすべて相殺",
+        "STEP 3 · 右ねじ対応で境界循環と厳密一致"
+      ]
+    },
+    {
+      "id": "28-stokes-surface-invariance",
+      "num": "28",
+      "stage": "3",
+      "stageLabel": "Stage 3 · 第11章",
+      "chapterIds": [
+        "ch11"
+      ],
+      "labIds": [
+        "lab-gauss-stokes"
+      ],
+      "refTargets": [],
+      "accent": "warm",
+      "title": "シャボン膜の変形不変性：境界円を固定すれば曲面を変えても値不変",
+      "shortTitle": "ストークス曲面の変形不変性",
+      "desc": "同じ境界円 C を縁に持つシャボン膜を、平らな円盤から高いドームへ膨らませても逆向きに凹ませても、貫く回転流束 ∬ (rot F)·dS が完全に不変である理由と計算テクニックを解説。",
+      "formula": "$\\partial S_1 = \\partial S_2 = C \\;\\implies\\; \\iint_{S_1}(\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S} = \\iint_{S_2}(\\nabla\\times\\mathbf{F})\\cdot d\\mathbf{S}$",
+      "formulaPlain": "∂S₁ = ∂S₂ ⇒ ∬S₁ (rot F)·dS = ∬S₂ (rot F)·dS",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/28-stokes-surface-invariance.mp4",
+      "poster": "./videos/posters/28-stokes-surface-invariance.jpg",
+      "beats": [
+        "STEP 1 · 境界円 C を固定してドームを変形",
+        "STEP 2 · 回転流束メーターはピタリと不動",
+        "STEP 3 · 試験で効く「曲面の張り替え」技"
+      ]
+    },
+    {
+      "id": "29-vector-potential-magnetic",
+      "num": "29",
+      "stage": "4",
+      "stageLabel": "Stage 4 · 第11章・物理",
+      "chapterIds": [
+        "ch11",
+        "ch12"
+      ],
+      "labIds": [
+        "lab-gauss-stokes"
+      ],
+      "refTargets": [
+        "physics-2"
+      ],
+      "accent": "ochre",
+      "title": "磁場 B = ∇×A とソレノイダル場（磁気単極子なし）",
+      "shortTitle": "磁場とベクトルポテンシャル",
+      "desc": "磁力線が必ず閉曲線を作る物理事実 ∇·B = 0 から、ベクトルポテンシャル B = ∇×A の存在とゲージ変換 A' = A + ∇χ の自由度、および閉曲面磁束ゼロを3D可視化。",
+      "formula": "$\\nabla\\cdot\\mathbf{B}=0 \\;\\Longleftrightarrow\\; \\mathbf{B}=\\nabla\\times\\mathbf{A},\\qquad \\iint_{\\partial V}\\mathbf{B}\\cdot d\\mathbf{S}=0$",
+      "formulaPlain": "∇·B = 0 ⇔ B = ∇×A, ∬ B·dS = 0",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/29-vector-potential-magnetic.mp4",
+      "poster": "./videos/posters/29-vector-potential-magnetic.jpg",
+      "beats": [
+        "STEP 1 · 電流の周りに閉じる磁力線ループ",
+        "STEP 2 · どんな閉曲面でも流入＝流出",
+        "STEP 3 · ベクトルポテンシャル A とゲージ自由度"
+      ]
+    },
+    {
+      "id": "30-helmholtz-decomposition",
+      "num": "30",
+      "stage": "4",
+      "stageLabel": "Stage 4 · 第12章",
+      "chapterIds": [
+        "ch12"
+      ],
+      "labIds": [
+        "lab-field2d"
+      ],
+      "refTargets": [],
+      "accent": "ochre",
+      "title": "ヘルムホルツ分解：任意の場を「勾配(湧き出し)」＋「回転(渦)」へ",
+      "shortTitle": "ヘルムホルツ分解",
+      "desc": "一見複雑な螺旋ベクトル場 F が、「渦なしの湧き出し成分 −∇φ」と「湧き出しなしの渦成分 ∇×A」の2つの基本成分へ一意に分解・再合成されるベクトル場の基本定理を可視化。",
+      "formula": "$\\mathbf{F} = \\underbrace{-\\nabla\\phi}_{\\text{渦なし }(\\operatorname{rot}=\\mathbf{0})} + \\underbrace{\\nabla\\times\\mathbf{A}}_{\\text{湧き出しなし }(\\operatorname{div}=0)}$",
+      "formulaPlain": "F = −∇φ + ∇×A",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/30-helmholtz-decomposition.mp4",
+      "poster": "./videos/posters/30-helmholtz-decomposition.jpg",
+      "beats": [
+        "STEP 1 · 湧き出しと渦が混ざった複合場 F",
+        "STEP 2 · 2つの純粋成分へ鮮やかに分離",
+        "STEP 3 · ベクトル場の基本定理"
+      ]
+    },
+    {
+      "id": "31-dipole-orthogonal-net",
+      "num": "31",
+      "stage": "4",
+      "stageLabel": "Stage 4 · 第3・12章",
+      "chapterIds": [
+        "ch3",
+        "ch12"
+      ],
+      "labIds": [
+        "lab-field2d"
+      ],
+      "refTargets": [],
+      "accent": "ochre",
+      "title": "双極子場の流線と等ポテンシャル線：直交網とラプラス方程式",
+      "shortTitle": "双極子場の流線と等電位線",
+      "desc": "湧き出し (+q) と吸い込み (−q) が作る双極子場。正極から負極へ弧を描く電気力線（流線）と、いたる所で 90° に交差する等ポテンシャル線が織りなす調和関数の直交網を可視化。",
+      "formula": "$\\phi(\\mathbf{r}) = \\frac{q}{|\\mathbf{r}-\\mathbf{r}_+|} - \\frac{q}{|\\mathbf{r}-\\mathbf{r}_-|},\\qquad \\mathbf{E} = -\\nabla\\phi$",
+      "formulaPlain": "E = −∇φ, Δφ = 0 (極以外)",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/31-dipole-orthogonal-net.mp4",
+      "poster": "./videos/posters/31-dipole-orthogonal-net.jpg",
+      "beats": [
+        "STEP 1 · 湧き出し +q と吸い込み −q の対",
+        "STEP 2 · 等ポテンシャル線との厳密な90°直交",
+        "STEP 3 · 調和場（div=0 かつ rot=0）の美学"
+      ]
+    },
+    {
+      "id": "32-faraday-induction",
+      "num": "32",
+      "stage": "4",
+      "stageLabel": "Stage 4 · 第12章・物理",
+      "chapterIds": [
+        "ch11",
+        "ch12"
+      ],
+      "labIds": [
+        "lab-gauss-stokes"
+      ],
+      "refTargets": [
+        "physics-3"
+      ],
+      "accent": "ochre",
+      "title": "ファラデーの電磁誘導：変化する磁束が渦電場を生む",
+      "shortTitle": "ファラデーの電磁誘導",
+      "desc": "ストークスの定理の最も劇的な物理応用。コイルを貫く磁束 Φ_B(t) が時間変化すると、静電場と異なり「回転ゼロではない渦電場 E」が発生して起電力を生み出す様子を可視化。",
+      "formula": "$\\nabla\\times\\mathbf{E} = -\\frac{\\partial\\mathbf{B}}{\\partial t} \\;\\Longleftrightarrow\\; \\oint_{\\partial S}\\mathbf{E}\\cdot d\\mathbf{r} = -\\frac{d}{dt}\\iint_S \\mathbf{B}\\cdot d\\mathbf{S}$",
+      "formulaPlain": "∇×E = −∂B/∂t ⇔ ∮ E·dr = −dΦ_B/dt",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/32-faraday-induction.mp4",
+      "poster": "./videos/posters/32-faraday-induction.jpg",
+      "beats": [
+        "STEP 1 · 曲面 S を貫く磁場 B(t) の増減",
+        "STEP 2 · 境界ループ ∂S に生じる誘導起電力",
+        "STEP 3 · レンツの法則とストークスの定理"
+      ]
+    },
+    {
+      "id": "33-maxwell-em-waves",
+      "num": "33",
+      "stage": "4",
+      "stageLabel": "Stage 4 · 第12章・物理",
+      "chapterIds": [
+        "ch12"
+      ],
+      "labIds": [],
+      "refTargets": [
+        "physics-4"
+      ],
+      "accent": "ochre",
+      "title": "マクスウェル方程式と電磁波の誕生：E と B の直交伝播",
+      "shortTitle": "マクスウェル方程式と電磁波",
+      "desc": "変位電流項 μ₀ε₀ ∂E/∂t の追加と回転公式 ∇×(∇×E)=∇(∇·E)−ΔE から真空波動方程式が導かれ、直交する電場 E と磁場 B が光速 c で空間を駆ける仕組みを3Dアニメーション化。",
+      "formula": "$\\nabla\\times\\mathbf{E}=-\\frac{\\partial\\mathbf{B}}{\\partial t},\\quad \\nabla\\times\\mathbf{B}=\\mu_0\\varepsilon_0\\frac{\\partial\\mathbf{E}}{\\partial t}\\;\\Longrightarrow\\;\\Delta\\mathbf{E}=\\frac{1}{c^2}\\frac{\\partial^2\\mathbf{E}}{\\partial t^2}$",
+      "formulaPlain": "ΔE = (1/c²) ∂²E/∂t², c = 1/√(μ₀ε₀)",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/33-maxwell-em-waves.mp4",
+      "poster": "./videos/posters/33-maxwell-em-waves.jpg",
+      "beats": [
+        "STEP 1 · 電場 E と磁場 B の相互連鎖",
+        "STEP 2 · 2重回転恒等式から波動方程式へ",
+        "STEP 3 · 光速 c で進む横波（電磁波）"
+      ]
+    },
+    {
+      "id": "34-generalized-stokes",
+      "num": "34",
+      "stage": "4",
+      "stageLabel": "Stage 4 · 第12章・統一",
+      "chapterIds": [
+        "ch12"
+      ],
+      "labIds": [],
+      "refTargets": [
+        "unified"
+      ],
+      "accent": "ochre",
+      "title": "微分形式と一般ストークスの定理 ∫M dω = ∫∂M ω への大統一",
+      "shortTitle": "一般ストークスの定理（大統一）",
+      "desc": "1次元の微積分の基本定理、勾配の定理、2Dグリーン、3Dストークス、3Dガウス発散定理——5つの大定理すべてが次元 k を変えただけの「同一の1式」であることを図解で統一。",
+      "formula": "$\\int_M d\\omega = \\int_{\\partial M} \\omega\\qquad \\bigl(d^2=0\\;\\longleftrightarrow\\;\\partial^2=0\\bigr)$",
+      "formulaPlain": "∫M dω = ∫∂M ω (d²=0 ↔ ∂²=0)",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/34-generalized-stokes.mp4",
+      "poster": "./videos/posters/34-generalized-stokes.jpg",
+      "beats": [
+        "STEP 1 · 1D → 2D → 3D の同じ構造",
+        "STEP 2 · grad / rot / div はすべて外微分 d",
+        "STEP 3 · 「境界の境界は空」∂² = 0"
+      ]
+    },
+    {
+      "id": "35-pitfall-cross-and-exam",
+      "num": "35",
+      "stage": "4",
+      "stageLabel": "Stage 4 · 罠#5・試験対策",
+      "chapterIds": [
+        "ch1",
+        "ch10",
+        "ch11"
+      ],
+      "labIds": [],
+      "refTargets": [
+        "pitfall-5",
+        "unified"
+      ],
+      "accent": "ochre",
+      "title": "外積の非結合性（罠#5）＆ 試験・院試の積分定理選び戦略",
+      "shortTitle": "外積の罠＆積分定理選び",
+      "desc": "定番の代数ミス (a×b)×c ≠ a×(b×c) を具体例 (i×i)×j vs i×(i×j) で幾何検証し、さらに試験問題を見た瞬間に「勾配・グリーン・ストークス・ガウス」を選び分ける実戦チャートを解説。",
+      "formula": "$(\\mathbf{i}\\times\\mathbf{i})\\times\\mathbf{j}=\\mathbf{0}\\;\\neq\\;-\\mathbf{j}=\\mathbf{i}\\times(\\mathbf{i}\\times\\mathbf{j})$",
+      "formulaPlain": "(a×b)×c ≠ a×(b×c) ＆ 積分定理選択フロー",
+      "duration": "0:18",
+      "durationSec": 18,
+      "outroStartSec": 14,
+      "src": "./videos/35-pitfall-cross-and-exam.mp4",
+      "poster": "./videos/posters/35-pitfall-cross-and-exam.jpg",
+      "beats": [
+        "STEP 1 · 罠#5：外積はカッコの位置で別物になる",
+        "STEP 2 · 試験の線積分チェックリスト",
+        "STEP 3 · 試験の面積分チェックリスト"
+      ]
+    }
+  ];
+
   window.VC_DATA = {
     STAGES,
     CHAPTERS,
@@ -1369,6 +2490,8 @@
     PHYSICS_BRIDGE,
     PITFALLS,
     QUIZ_QUESTIONS,
-    GLOSSARY
+    GLOSSARY,
+    VIDEO_CATEGORIES,
+    VIDEOS
   };
 })();

@@ -2062,6 +2062,850 @@ button {
 }
 
 /* ==========================================================================
+   Video Lecture Theater, Inline Chapter/Lab/Reference Video Cards & Modal
+   ========================================================================== */
+
+.hero-metrics-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.video-theater-section {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+.theater-shell {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 22px;
+}
+
+.theater-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.theater-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.theater-search-input {
+  width: 250px;
+  max-width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-family: var(--font-sans);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.theater-search-input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-primary-soft);
+}
+
+.theater-autonext-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.theater-autonext-toggle input {
+  accent-color: var(--accent-primary);
+}
+
+.video-theater-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.95fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.video-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #08101c;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.video-stage video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #08101c;
+}
+
+.video-play-cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at center, rgba(8, 16, 28, 0.14), rgba(8, 16, 28, 0.48));
+  border: 0;
+  cursor: pointer;
+  z-index: 3;
+  transition: background var(--transition-fast), opacity var(--transition-fast);
+}
+
+.video-play-cover[hidden] {
+  display: none;
+}
+
+.video-play-cover:hover {
+  background: radial-gradient(circle at center, rgba(8, 16, 28, 0.08), rgba(8, 16, 28, 0.34));
+}
+
+.video-play-circle {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(14, 27, 46, 0.84);
+  color: #f8fafc;
+  border: 2px solid rgba(56, 189, 248, 0.85);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  transition: transform var(--transition-fast), background var(--transition-fast);
+}
+
+.video-play-circle svg {
+  margin-left: 3px;
+}
+
+.video-play-cover:hover .video-play-circle {
+  transform: scale(1.08);
+  background: var(--accent-primary);
+  border-color: #ffffff;
+}
+
+.video-duration-badge {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 4;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(8, 16, 28, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+/* Clickable Corner Pill during baked-in HisatorNotebook Outro (Icon + Text only) */
+.video-outro-pill {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px 6px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(11, 21, 36, 0.92);
+  border: 1px solid rgba(245, 196, 86, 0.78);
+  color: #f8fafc;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.video-outro-pill[hidden] {
+  display: none;
+}
+
+.video-outro-pill img {
+  border-radius: 50%;
+  display: block;
+}
+
+.video-outro-pill:hover {
+  transform: translateY(-1px);
+  border-color: #fde68a;
+  color: #fde68a;
+}
+
+/* Interactive Video End-Card Overlay (Icon + Text ONLY, zero app UI/screenshots) */
+.video-end-ad {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 38%, #13223a 0%, #070d18 100%);
+  text-align: center;
+}
+
+.video-end-ad[hidden] {
+  display: none;
+}
+
+.video-end-ad-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: 480px;
+}
+
+.video-end-ad-icon {
+  border-radius: 50%;
+  border: 2px solid rgba(245, 196, 86, 0.72);
+  box-shadow: 0 0 28px rgba(245, 196, 86, 0.24);
+  margin-bottom: 4px;
+}
+
+.video-end-ad-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(245, 196, 86, 0.16);
+  border: 1px solid rgba(245, 196, 86, 0.55);
+  color: #f6c453;
+}
+
+.video-end-ad-brand {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin: 2px 0 0;
+}
+
+.video-end-ad-copy {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  margin: 2px 0 0;
+}
+
+.video-end-ad-sub {
+  font-size: 0.76rem;
+  color: #f6c453;
+  margin: 0 0 8px;
+  opacity: 0.9;
+}
+
+.video-end-ad-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.video-end-ad .video-end-btn {
+  color: #f1f5f9;
+  border-color: rgba(226, 232, 240, 0.34);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.video-end-ad .video-end-btn.btn-primary {
+  background: var(--accent-primary);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.video-end-ad .video-end-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.video-end-ad .video-end-btn.btn-primary:hover {
+  background: var(--accent-primary-hover);
+}
+
+/* Active Theater Metadata Card */
+.theater-meta-card {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+}
+
+.theater-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.theater-meta-badges {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.video-num-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+}
+
+.video-stage-pill {
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.video-watched-chip {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-teal-soft);
+  color: var(--accent-teal);
+}
+
+.theater-nav-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.theater-video-title {
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+
+.theater-formula-line {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.94rem;
+  margin-bottom: 9px;
+  overflow-x: auto;
+}
+
+.theater-video-desc {
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  margin: 0 0 10px;
+  line-height: 1.65;
+}
+
+.theater-beats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.theater-beat-chip {
+  font-size: 0.73rem;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.theater-deep-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Theater Playlist Sidebar */
+.theater-playlist-col {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  max-height: 675px;
+}
+
+.theater-playlist-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.theater-playlist-hint {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.theater-playlist {
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.playlist-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  padding: 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
+}
+
+.playlist-item:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-elevated);
+}
+
+.playlist-item.is-active {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+}
+
+.playlist-thumb-wrap {
+  position: relative;
+  width: 108px;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #08101c;
+  flex-shrink: 0;
+}
+
+.playlist-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.playlist-thumb-dur {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(8, 16, 28, 0.84);
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+}
+
+.playlist-item-meta {
+  min-width: 0;
+}
+
+.playlist-item-top {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.playlist-item-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.playlist-watched-dot {
+  color: var(--accent-teal);
+  font-weight: 700;
+}
+
+/* Inline Chapter Explainer Videos (Playable right inside EVERY Chapter Reader!) */
+.chapter-videos-block {
+  margin: 0 0 22px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--bg-elevated) 72%, var(--bg-surface));
+  border: 1px solid var(--border-subtle);
+}
+
+.chapter-videos-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.chapter-videos-head h4 {
+  font-size: 0.98rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chapter-video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  gap: 14px;
+}
+
+.chapter-video-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+}
+
+.chapter-video-card .video-stage {
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.chapter-video-card .video-play-circle {
+  width: 50px;
+  height: 50px;
+}
+
+.chapter-video-card .video-end-ad-icon {
+  width: 50px;
+  height: 50px;
+}
+
+.chapter-video-card .video-end-ad-brand {
+  font-size: 1.1rem;
+}
+
+.chapter-video-card .video-end-ad-copy {
+  font-size: 0.78rem;
+}
+
+.chapter-video-card .video-end-ad-sub {
+  font-size: 0.68rem;
+  margin-bottom: 5px;
+}
+
+.chapter-video-card-body {
+  padding: 11px 13px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.chapter-video-card-title {
+  font-size: 0.89rem;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--text-primary);
+}
+
+.chapter-video-card-desc {
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.chapter-video-card-foot {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Lab & Reference Inline Video Strips */
+.inline-video-strip {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+}
+
+.inline-video-strip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.inline-video-strip-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.inline-video-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.mini-video-btn {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  overflow: hidden;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.mini-video-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.mini-video-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #08101c;
+  overflow: hidden;
+}
+
+.mini-video-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mini-video-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 16, 28, 0.28);
+  transition: background var(--transition-fast);
+}
+
+.mini-video-btn:hover .mini-video-play {
+  background: rgba(8, 16, 28, 0.14);
+}
+
+.mini-video-play span {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(14, 27, 46, 0.88);
+  border: 1.5px solid rgba(56, 189, 248, 0.88);
+  color: #ffffff;
+  font-size: 0.82rem;
+  padding-left: 2px;
+}
+
+.mini-video-body {
+  padding: 8px 10px 10px;
+}
+
+.mini-video-num {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent-primary);
+  font-weight: 700;
+}
+
+.mini-video-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.38;
+  margin-top: 2px;
+  color: var(--text-primary);
+}
+
+/* Reference Card Video Trigger Button */
+.ref-video-trigger {
+  margin-top: 12px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.ref-video-trigger:hover {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+}
+
+.ref-video-trigger img {
+  width: 66px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 5px;
+  flex-shrink: 0;
+  background: #08101c;
+}
+
+.ref-video-trigger-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.ref-video-trigger-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.ref-video-trigger-title {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Global HD Video Lightbox Modal */
+.video-modal-backdrop {
+  align-items: center;
+  padding: 20px 16px;
+}
+
+.video-modal {
+  width: 100%;
+  max-width: 900px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.video-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+}
+
+.video-modal-head-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.video-modal-title {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.video-modal .video-stage {
+  border-radius: 0;
+  border: 0;
+}
+
+.video-modal-foot {
+  padding: 13px 18px 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.video-modal-formula {
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+  overflow-x: auto;
+}
+
+.video-modal-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 
@@ -2074,6 +2918,15 @@ button {
   }
   .hero-grid {
     grid-template-columns: 1fr;
+  }
+  .hero-metrics-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .video-theater-grid {
+    grid-template-columns: 1fr;
+  }
+  .theater-playlist-col {
+    max-height: 360px;
   }
   .chapter-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2108,8 +2961,25 @@ button {
   .section {
     padding: 46px 0;
   }
-  .hero-metrics {
+  .hero-metrics,
+  .hero-metrics-5 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .theater-shell {
+    padding: 14px;
+  }
+  .theater-search-input {
+    width: 100%;
+  }
+  .video-end-ad-icon {
+    width: 52px;
+    height: 52px;
+  }
+  .video-end-ad-brand {
+    font-size: 1.2rem;
+  }
+  .video-end-ad-copy {
+    font-size: 0.8rem;
   }
   .chapter-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
