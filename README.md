@@ -2,7 +2,7 @@
 
 高校のベクトル幾何（内積・外積）から大学・大学院入口レベルのベクトル解析（フルネ＝セレの公式・$\operatorname{grad}$ / $\operatorname{div}$ / $\operatorname{rot}$・ラプラシアン・直交曲線座標・線積分と保存場・面積分・グリーン／ガウス／ストークスの三大積分定理・ヘルムホルツ分解・マクスウェル方程式・微分形式の一般ストークスの定理）までを、数式と5つの動く2D/3D実験室で直感的に学べる学習Webサイトです。
 
-- **公開URL (GitHub Pages)**: https://pg-darksan.github.io/vector-calculus/
+- **公開URL (GitHub Pages)**: https://vector-calculus.hisator-notebook.com/
 
 ## 主な機能
 
